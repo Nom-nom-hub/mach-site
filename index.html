@@ -80,36 +80,42 @@
       <div class="cmd"><span class="d">$</span> mach run wordcount.mach <u>one command, done</u></div>
     </div>
     <div class="bench">
-      <div class="cap"><span>words counted · 1.2 GB log</span><span>real run</span></div>
-      <div class="big">0.19s<small>mach</small></div>
-      <div class="vs"><span>python 3.13</span><s>0.41s</s></div>
+      <div class="cap"><span>read 20k lines · 944 KB</span><span>measured run</span></div>
+      <div class="big">7 ms<small>mach</small></div>
+      <div class="vs"><span>python 3.12</span><s>179 ms</s></div>
       <div class="bar"><i></i></div>
-      <div class="vs" style="border:0;margin-top:14px;padding:0"><span>startup, empty script</span><s>1 ms</s></div>
-      <div class="vs" style="border:0;margin-top:2px;padding:0"><span>python startup</span><s>38 ms</s></div>
+      <div class="vs" style="border:0;margin-top:14px;padding:0"><span>startup, hello world</span><s>0.3 ms</s></div>
+      <div class="vs" style="border:0;margin-top:2px;padding:0"><span>python startup</span><s>11 ms</s></div>
     </div>
   </section>
 
   <section class="section">
     <div class="label">The whole language on one screen</div>
     <div class="grid">
-      <pre><span class="c">// count the words in a file</span>
-<span class="k">let</span> text = read_file(args[0])
-<span class="k">let</span> counts = {}
-<span class="k">for</span> w <span class="k">in</span> split(text, <span class="s">" "</span>) {
-  counts[w] = counts.get(w, <span class="n">0</span>) + <span class="n">1</span>
+      <pre><span class="c"># fib.mach</span>
+<span class="k">fn</span> fib(n: <span class="k">int</span>) -&gt; <span class="k">int</span> {
+  <span class="k">if</span> n &lt; <span class="n">2</span> {
+    <span class="k">return</span> n
+  }
+  <span class="k">return</span> fib(n - <span class="n">1</span>) + fib(n - <span class="n">2</span>)
 }
-<span class="k">for</span> w <span class="k">in</span> keys(counts) {
-  print(w, counts[w])
-}</pre>
+
+<span class="k">let</span> i = <span class="n">0</span>
+<span class="k">while</span> i &lt;= <span class="n">15</span> {
+  print(i, fib(i))
+  i = i + <span class="n">1</span>
+}
+print(<span class="s">"fib(30) ="</span>, fib(<span class="n">30</span>))</pre>
       <div>
         <div class="term">
-          <p><span class="g">$</span> <span class="w">mach run wordcount.mach server.log</span></p>
-          <p>the 4812</p>
-          <p>error 390</p>
-          <p>retry 121</p>
-          <p class="mute">0.19s real, 0.00s user, 0.19s sys</p>
-          <p><span class="g">$</span> <span class="w">mach build wordcount.mach</span></p>
-          <p class="mute">wrote ./wordcount (124 KB)</p>
+          <p><span class="g">$</span> <span class="w">mach run fib.mach</span></p>
+          <p>0 0</p>
+          <p>1 1</p>
+          <p>2 1</p>
+          <p class="mute">...</p>
+          <p>fib(30) = 832040</p>
+          <p><span class="g">$</span> <span class="w">mach build fib.mach</span></p>
+          <p class="mute">wrote ./fib</p>
         </div>
       </div>
     </div>
@@ -118,7 +124,7 @@
   <section class="section">
     <div class="label">What it is for</div>
     <div class="rows">
-      <div class="card"><h4>chores</h4><p>rename 200 files, clean a csv, grab an api and save it. 30 lines, one file.</p></div>
+      <div class="card"><h4>chores</h4><p>clean a csv, count words in a log, turn a template into 50 files. 30 lines, one file.</p></div>
       <div class="card"><h4>small tools</h4><p>a cli you use at work, like a log reader or a deduper. build once, share the binary.</p></div>
       <div class="card"><h4>no setup</h4><p>no venv, no pip, no runtime. compile it and the binary runs on any machine.</p></div>
     </div>
