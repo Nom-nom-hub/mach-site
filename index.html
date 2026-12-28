@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mach</title>
 <style>
   :root{
@@ -47,6 +47,23 @@
   .card h4{margin:0 0 8px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;letter-spacing:-.2px}
   .card p{margin:0;font-size:12.5px;line-height:1.6;color:var(--mute)}
   .foot{display:flex;justify-content:space-between;font-size:12px;color:#5e6764;border-top:1px solid var(--line);margin-top:46px;padding-top:20px}
+
+  @media (max-width: 900px){
+    .wrap{width:100% !important;padding:16px 16px 36px !important}
+    nav{display:none}
+    .hero{grid-template-columns:1fr !important;gap:26px !important;padding:30px 0 26px !important}
+    h1{font-size:42px !important;letter-spacing:-2px !important;margin-bottom:16px !important}
+    .sub{font-size:16px !important;margin-bottom:22px !important}
+    .cmd{font-size:12px !important;padding:11px 13px !important;max-width:100%}
+    .big{font-size:62px !important;letter-spacing:-3px !important}
+    .vs{font-size:13px !important}
+    .section{padding:28px 0 4px !important}
+    .grid{grid-template-columns:1fr !important;gap:18px !important}
+    pre{font-size:11px !important;padding:14px !important}
+    .term{font-size:11px !important;padding:14px !important}
+    .rows{grid-template-columns:1fr !important}
+    .foot{flex-direction:column;gap:6px}
+  }
 </style>
 </head>
 <body>
