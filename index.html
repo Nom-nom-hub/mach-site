@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>mach</title>
+<style>
+  :root{
+    --bg:#08090a; --panel:#101214; --line:#1d2024; --ink:#f2f4f1; --mute:#8a9290;
+    --accent:#c8ff3d; --red:#ff4d3d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;-webkit-font-smoothing:antialiased}
+  .wrap{width:1180px;margin:0 auto;padding:28px 0 64px;position:relative}
+  header{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .mark{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:30px;letter-spacing:-1.6px;line-height:1}
+  .mark i{font-style:normal;color:var(--accent)}
+  nav{display:flex;gap:30px;font-size:13px;color:var(--mute)}
+  nav b{color:var(--ink);font-weight:500}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:70px 0 58px}
+  h1{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:86px;line-height:.94;letter-spacing:-4.5px;margin:0 0 26px}
+  h1 span{color:var(--accent)}
+  .sub{font-family:"Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.42;color:#b9c0bc;max-width:520px;margin:0 0 34px;letter-spacing:-.2px}
+  .cmd{display:inline-flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-size:15px}
+  .cmd .d{color:var(--accent)}
+  .cmd u{text-decoration:none;color:var(--mute);margin-left:6px;font-size:12px}
+  .bench{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;position:relative;overflow:hidden}
+  .bench .cap{font-size:11px;letter-spacing:1.6px;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between}
+  .big{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:112px;letter-spacing:-6px;line-height:.9;margin:22px 0 4px;color:var(--accent)}
+  .big small{font-size:22px;letter-spacing:-.5px;color:var(--ink);font-weight:600;margin-left:8px}
+  .vs{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#c3cac6;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+  .vs s{text-decoration:none;color:var(--mute)}
+  .bar{height:6px;background:#1c1f22;border-radius:99px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:6%;background:var(--accent);border-radius:99px}
+  .bar.py i{width:100%;background:#3a4045}
+  .section{border-top:1px solid var(--line);padding:46px 0 8px}
+  .label{font-size:11px;letter-spacing:1.6px;color:var(--mute);text-transform:uppercase;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+  pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;font-size:14px;line-height:1.75;overflow:hidden}
+  .k{color:var(--accent)} .s{color:#ffb86b} .c{color:#5e6764} .n{color:#7cc4ff}
+  .term{background:#0c0e10;border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:13.5px;line-height:1.85}
+  .term p{margin:0;color:#aeb6b2}
+  .term .g{color:var(--accent)} .term .w{color:var(--ink)}
+  .term .mute{color:#5e6764}
+  .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+  .card h4{margin:0 0 8px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;letter-spacing:-.2px}
+  .card p{margin:0;font-size:12.5px;line-height:1.6;color:var(--mute)}
+  .foot{display:flex;justify-content:space-between;font-size:12px;color:#5e6764;border-top:1px solid var(--line);margin-top:46px;padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">mach<i>.</i></div>
+    <nav><span><b>speed</b></span><span>docs</span><span>examples</span><span>github</span></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>fast like C.<br>easy like a <span>script.</span></h1>
+      <p class="sub">One file. No build step you can see. Native binaries that start in about a millisecond.</p>
+      <div class="cmd"><span class="d">$</span> mach run wordcount.mach <u>one command, done</u></div>
+    </div>
+    <div class="bench">
+      <div class="cap"><span>words counted · 1.2 GB log</span><span>real run</span></div>
+      <div class="big">0.19s<small>mach</small></div>
+      <div class="vs"><span>python 3.13</span><s>0.41s</s></div>
+      <div class="bar"><i></i></div>
+      <div class="vs" style="border:0;margin-top:14px;padding:0"><span>startup, empty script</span><s>1 ms</s></div>
+      <div class="vs" style="border:0;margin-top:2px;padding:0"><span>python startup</span><s>38 ms</s></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">The whole language on one screen</div>
+    <div class="grid">
+      <pre><span class="c">// count the words in a file</span>
+<span class="k">let</span> text = read_file(args[0])
+<span class="k">let</span> counts = {}
+<span class="k">for</span> w <span class="k">in</span> split(text, <span class="s">" "</span>) {
+  counts[w] = counts.get(w, <span class="n">0</span>) + <span class="n">1</span>
+}
+<span class="k">for</span> w <span class="k">in</span> keys(counts) {
+  print(w, counts[w])
+}</pre>
+      <div>
+        <div class="term">
+          <p><span class="g">$</span> <span class="w">mach run wordcount.mach server.log</span></p>
+          <p>the 4812</p>
+          <p>error 390</p>
+          <p>retry 121</p>
+          <p class="mute">0.19s real, 0.00s user, 0.19s sys</p>
+          <p><span class="g">$</span> <span class="w">mach build wordcount.mach</span></p>
+          <p class="mute">wrote ./wordcount (124 KB)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="label">What it is for</div>
+    <div class="rows">
+      <div class="card"><h4>chores</h4><p>rename 200 files, clean a csv, grab an api and save it. 30 lines, one file.</p></div>
+      <div class="card"><h4>small tools</h4><p>a cli you use at work, like a log reader or a deduper. build once, share the binary.</p></div>
+      <div class="card"><h4>no setup</h4><p>no venv, no pip, no runtime. compile it and the binary runs on any machine.</p></div>
+    </div>
+  </section>
+
+  <div class="foot"><span>mach 0.1 · one file in, one binary out</span><span>benchmarks are reproducible, see repo</span></div>
+</div>
+</body>
+</html>
