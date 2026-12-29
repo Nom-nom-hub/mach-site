@@ -10,58 +10,100 @@
     --accent:#c8ff3d; --red:#ff4d3d;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
   .wrap{width:1180px;margin:0 auto;padding:28px 0 64px;position:relative}
   header{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{display:flex;align-items:center;gap:12px}
   .mark{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:30px;letter-spacing:-1.6px;line-height:1}
   .mark i{font-style:normal;color:var(--accent)}
+  .ver{font-size:11px;letter-spacing:.6px;color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:4px 9px;background:var(--panel)}
   nav{display:flex;gap:30px;font-size:13px;color:var(--mute)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--ink)}
   nav b{color:var(--ink);font-weight:500}
   .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:70px 0 58px}
   h1{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:86px;line-height:.94;letter-spacing:-4.5px;margin:0 0 26px}
   h1 span{color:var(--accent)}
-  .sub{font-family:"Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.42;color:#b9c0bc;max-width:520px;margin:0 0 34px;letter-spacing:-.2px}
-  .cmd{display:inline-flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-size:15px}
+  .sub{font-family:"Helvetica Neue",Arial,sans-serif;font-size:21px;line-height:1.42;color:#b9c0bc;max-width:520px;margin:0 0 18px;letter-spacing:-.2px}
+  .sub code{font-family:inherit}
+  .tag{display:inline-block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+  .tag b{color:var(--accent);font-weight:500}
+  .cmd{display:inline-flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-size:15px;max-width:100%}
   .cmd .d{color:var(--accent)}
   .cmd u{text-decoration:none;color:var(--mute);margin-left:6px;font-size:12px}
-  .bench{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;position:relative;overflow:hidden}
-  .bench .cap{font-size:11px;letter-spacing:1.6px;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between}
+  .bench{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;position:relative;overflow:hidden;min-width:0}
+  .bench .cap{font-size:11px;letter-spacing:1.6px;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
   .big{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:112px;letter-spacing:-6px;line-height:.9;margin:22px 0 4px;color:var(--accent)}
   .big small{font-size:22px;letter-spacing:-.5px;color:var(--ink);font-weight:600;margin-left:8px}
-  .vs{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#c3cac6;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+  .vs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#c3cac6;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
   .vs s{text-decoration:none;color:var(--mute)}
   .bar{height:6px;background:#1c1f22;border-radius:99px;margin-top:12px;overflow:hidden}
-  .bar i{display:block;height:100%;width:6%;background:var(--accent);border-radius:99px}
+  .bar i{display:block;height:100%;width:3.2%;background:var(--accent);border-radius:99px}
   .bar.py i{width:100%;background:#3a4045}
   .section{border-top:1px solid var(--line);padding:46px 0 8px}
   .label{font-size:11px;letter-spacing:1.6px;color:var(--mute);text-transform:uppercase;margin-bottom:22px}
   .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
-  pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;font-size:14px;line-height:1.75;overflow:hidden}
+  .grid > *{min-width:0}
+  pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
   .k{color:var(--accent)} .s{color:#ffb86b} .c{color:#5e6764} .n{color:#7cc4ff}
-  .term{background:#0c0e10;border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:13.5px;line-height:1.85}
+  .term{background:#0c0e10;border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:13.5px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
   .term p{margin:0;color:#aeb6b2}
   .term .g{color:var(--accent)} .term .w{color:var(--ink)}
   .term .mute{color:#5e6764}
   .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;min-width:0}
   .card h4{margin:0 0 8px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:16px;letter-spacing:-.2px}
   .card p{margin:0;font-size:12.5px;line-height:1.6;color:var(--mute)}
-  .foot{display:flex;justify-content:space-between;font-size:12px;color:#5e6764;border-top:1px solid var(--line);margin-top:46px;padding-top:20px}
+  .card code{color:#c3cac6}
+  .tbl{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .trow{display:grid;grid-template-columns:2.1fr 1fr 1fr .8fr;gap:12px;padding:13px 18px;font-size:13px;border-top:1px solid var(--line);align-items:baseline}
+  .trow:first-child{border-top:0}
+  .trow.head{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+  .trow b{font-weight:500;color:var(--ink)}
+  .trow .v{text-align:right;font-variant-numeric:tabular-nums}
+  .trow .win{color:var(--accent)}
+  .trow .py{color:var(--mute)}
+  .mob{display:none;color:var(--mute);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
+  .note{font-size:12px;line-height:1.7;color:var(--mute);margin:14px 0 0}
+  .note b{color:#c3cac6;font-weight:500}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .two > *{min-width:0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;min-width:0}
+  .panel h3{margin:0 0 10px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:18px;letter-spacing:-.3px}
+  .panel p{margin:0 0 10px;font-size:13px;line-height:1.7;color:#b9c0bc}
+  .panel p:last-child{margin-bottom:0}
+  .panel ul{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--mute)}
+  .panel li b{color:#c3cac6;font-weight:500}
+  .panel code, .note code{color:#c3cac6;overflow-wrap:anywhere}
+  .btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;padding:11px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+  .btn.primary{background:var(--accent);color:#0b0d07;border-color:var(--accent);font-weight:600}
+  .btn:hover{border-color:#3a4045}
+  .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#5e6764;border-top:1px solid var(--line);margin-top:46px;padding-top:20px}
+  .foot a{text-decoration:none;overflow-wrap:anywhere}
+  .foot a:hover{color:#c3cac6}
 
   @media (max-width: 900px){
     .wrap{width:100% !important;padding:16px 16px 36px !important}
     nav{display:none}
     .hero{grid-template-columns:1fr !important;gap:26px !important;padding:30px 0 26px !important}
     h1{font-size:42px !important;letter-spacing:-2px !important;margin-bottom:16px !important}
-    .sub{font-size:16px !important;margin-bottom:22px !important}
-    .cmd{font-size:12px !important;padding:11px 13px !important;max-width:100%}
-    .big{font-size:62px !important;letter-spacing:-3px !important}
+    .sub{font-size:16px !important;margin-bottom:16px !important}
+    .cmd{font-size:12px !important;padding:11px 13px !important;max-width:100%;flex-wrap:wrap}
+    .big{font-size:52px !important;letter-spacing:-2.5px !important}
     .vs{font-size:13px !important}
     .section{padding:28px 0 4px !important}
     .grid{grid-template-columns:1fr !important;gap:18px !important}
     pre{font-size:11px !important;padding:14px !important}
     .term{font-size:11px !important;padding:14px !important}
     .rows{grid-template-columns:1fr !important}
+    .two{grid-template-columns:1fr !important}
+    .trow{grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 14px;font-size:12px}
+    .trow.head{display:none}
+    .trow .task{grid-column:1 / -1;color:#c3cac6}
+    .mob{display:inline}
+    .trow .v{text-align:left}
     .foot{flex-direction:column;gap:6px}
   }
 </style>
@@ -69,68 +111,194 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="mark">mach<i>.</i></div>
-    <nav><span><b>speed</b></span><span>docs</span><span>examples</span><span>github</span></nav>
+    <div class="brand"><div class="mark">mach<i>.</i></div><span class="ver">v0.2</span></div>
+    <nav><a href="#speed"><b>speed</b></a><a href="#features">features</a><a href="#code">examples</a><a href="#cache">cache</a><a href="https://github.com/Nom-nom-hub/mach">github</a></nav>
   </header>
 
   <section class="hero">
     <div>
+      <div class="tag"><b>v0.2</b> · typed scripts, maps, JSON, agent I/O</div>
       <h1>fast like C.<br>easy like a <span>script.</span></h1>
-      <p class="sub">One file. No build step you can see. Native binaries that start in about a millisecond.</p>
-      <div class="cmd"><span class="d">$</span> mach run wordcount.mach <u>one command, done</u></div>
+      <p class="sub">One file. No build step you can see. Native binaries that start in under a millisecond, and <code>mach run</code> keeps the binary it built.</p>
+      <div class="cmd"><span class="d">$</span> mach run examples/tour.mach <u>one command, done</u></div>
     </div>
     <div class="bench">
       <div class="cap"><span>read 20k lines · 944 KB</span><span>measured run</span></div>
-      <div class="big">7 ms<small>mach</small></div>
-      <div class="vs"><span>python 3.12</span><s>179 ms</s></div>
+      <div class="big">8.48 ms<small>mach</small></div>
+      <div class="vs"><span>python 3.12</span><s>263.75 ms</s></div>
       <div class="bar"><i></i></div>
-      <div class="vs" style="border:0;margin-top:14px;padding:0"><span>startup, hello world</span><s>0.3 ms</s></div>
-      <div class="vs" style="border:0;margin-top:2px;padding:0"><span>python startup</span><s>11 ms</s></div>
+      <div class="bar py"><i></i></div>
+      <div class="vs" style="border:0;margin-top:14px;padding:0"><span>startup, hello world</span><s>0.50 ms</s></div>
+      <div class="vs" style="border:0;margin-top:2px;padding:0"><span>python startup</span><s>17.35 ms</s></div>
+      <div class="vs" style="border:0;margin-top:12px;padding:0;font-size:11px;color:#5e6764"><span>2 vCPU cloud VM · Dec 28, 2026</span><span>best of 5</span></div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="label">The whole language on one screen</div>
-    <div class="grid">
-      <pre><span class="c"># fib.mach</span>
-<span class="k">fn</span> fib(n: <span class="k">int</span>) -&gt; <span class="k">int</span> {
-  <span class="k">if</span> n &lt; <span class="n">2</span> {
-    <span class="k">return</span> n
-  }
-  <span class="k">return</span> fib(n - <span class="n">1</span>) + fib(n - <span class="n">2</span>)
-}
+  <section class="section" id="speed">
+    <div class="label">Speed, measured · Mach v0.2 vs Python 3.12</div>
+    <div class="tbl">
+      <div class="trow head"><span>Task</span><span class="v">Mach</span><span class="v">Python 3</span><span class="v">Speedup</span></div>
+      <div class="trow"><span class="task">Tight loop: 20,000,000 iterations</span><span class="v"><span class="mob">mach</span><b class="win">22.78 ms</b></span><span class="v py"><span class="mob">python</span>3,140.00 ms</span><span class="v win">137.9x</span></div>
+      <div class="trow"><span class="task">String build: 50,000 appends</span><span class="v"><span class="mob">mach</span><b class="win">4.33 ms</b></span><span class="v py"><span class="mob">python</span>416.25 ms</span><span class="v win">96.1x</span></div>
+      <div class="trow"><span class="task">File read: 20,000 lines, 944 KB</span><span class="v"><span class="mob">mach</span><b class="win">8.48 ms</b></span><span class="v py"><span class="mob">python</span>263.75 ms</span><span class="v win">31.1x</span></div>
+      <div class="trow"><span class="task">Agent tool: JSON job, run shell command, write back</span><span class="v"><span class="mob">mach</span><b class="win">1.74 ms</b></span><span class="v py"><span class="mob">python</span>152.63 ms</span><span class="v win">87.9x</span></div>
+      <div class="trow"><span class="task">Startup: hello world</span><span class="v"><span class="mob">mach</span><b class="win">0.50 ms</b></span><span class="v py"><span class="mob">python</span>17.35 ms</span><span class="v win">34.8x</span></div>
+    </div>
+    <p class="note">Best wall-clock time over 5 runs, same algorithm and input in both languages, on one small shared 2 vCPU Linux cloud VM (Rust 1.101.0, gcc 13.3.0, Python 3.12.3). The Python scripts use only the standard library. A built Mach program starts in under a millisecond; the Mach side here is the compiled native binary.</p>
 
-<span class="k">let</span> i = <span class="n">0</span>
-<span class="k">while</span> i &lt;= <span class="n">15</span> {
-  print(i, fib(i))
-  i = i + <span class="n">1</span>
+    <div class="label" style="margin-top:34px">mach run: warm cache vs cold first run vs python</div>
+    <div class="tbl">
+      <div class="trow head"><span>Script</span><span class="v">mach run, cold (compiles)</span><span class="v">mach run, warm cache</span><span class="v">python3</span></div>
+      <div class="trow"><span class="task">hello.mach / hello.py</span><span class="v py"><span class="mob">cold</span>67.21 ms</span><span class="v"><span class="mob">warm</span><b class="win">1.86 ms</b></span><span class="v py"><span class="mob">python</span>17.35 ms</span></div>
+      <div class="trow"><span class="task">agent tool + job</span><span class="v py"><span class="mob">cold</span>530.45 ms</span><span class="v"><span class="mob">warm</span><b class="win">2.07 ms</b></span><span class="v py"><span class="mob">python</span>152.63 ms</span></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <p class="note" style="margin:0"><b class="win">Warm cache: mach wins.</b> A repeat run of the same unchanged file starts the cached binary directly: 1.86 ms for hello and 2.07 ms for the agent tool, about 9x and 74x faster than Python here. That is about 1.3 ms more than the bare binary (reading the source, hashing it, one stat, starting the child).</p>
+      <p class="note" style="margin:0"><b style="color:var(--red);font-weight:500">Cold cache: python wins.</b> The first run of a new or changed script must call the C compiler. That takes 67 ms for hello and 530 ms for the agent tool on this busy VM, against 17 ms and 153 ms for Python. On a normal machine the owner measured the same gap: <code>mach run hi.mach</code> 25.8 ms vs <code>python3 hi.py</code> 5.6 ms. Python is the faster start for a one-off script; Mach wins every repeat run.</p>
+    </div>
+    <p class="note">Rerun it yourself: <code>python3 bench/bench.py --runs 5</code>. Numbers vary with the machine and VM load (the agent tool gave 1.7–2.7 ms for Mach and 152–235 ms for Python across repeats), so read the speedup as a range, not an exact figure.</p>
+  </section>
+
+  <section class="section" id="features">
+    <div class="label">What v0.2 has</div>
+    <div class="rows">
+      <div class="card"><h4>typed functions</h4><p><code>fn fib(n: int) -&gt; int</code>. Static types: <code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, <code>void</code>. Checked before the program runs; the C compiler optimizes the result at <code>-O3</code>.</p></div>
+      <div class="card"><h4>lists and strings</h4><p><code>[T]</code> lists with <code>push</code>, index assignment and <code>len</code>. <code>split</code> and <code>join</code> for strings. <code>break</code> and <code>continue</code> in loops.</p></div>
+      <div class="card"><h4>maps</h4><p><code>{str: T}</code> maps with get and set, <code>in</code>, <code>keys</code> and <code>values</code>. An open-addressing hash table in the runtime.</p></div>
+      <div class="card"><h4>json</h4><p><code>json_parse</code> and <code>json_write</code>. Values convert to and from concrete types with a checked conversion at run time. Strict JSON parser, no dependencies.</p></div>
+      <div class="card"><h4>file, args, shell</h4><p><code>read_file</code>, <code>write_file</code>, <code>args</code> and <code>run_cmd</code>. A command returns an object with <code>code</code> (int) and <code>out</code> (str); stderr is inherited.</p></div>
+      <div class="card"><h4>small and tested</h4><p>13 builtins. 26 end-to-end tests run the real <code>mach</code> binary: language cases, 93 compile errors, runtime errors, every example, and the run cache. MIT licensed.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="code">
+    <div class="label">The whole language on one screen · examples/tour.mach</div>
+    <div class="grid">
+      <pre><span class="c"># A quick tour of the v0.2 basics: push, index assignment, split/join,</span>
+<span class="c"># break/continue, and maps (get, set, in, keys, values).</span>
+
+<span class="c"># Lists: push and index assignment.</span>
+<span class="k">let</span> nums = [<span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="n">9</span>, <span class="n">2</span>, <span class="n">6</span>]
+<span class="k">let</span> evens: [<span class="k">int</span>] = []
+<span class="k">let</span> total = <span class="n">0</span>
+<span class="k">for</span> n <span class="k">in</span> nums {
+    <span class="k">if</span> n % <span class="n">2</span> == <span class="n">1</span> { <span class="k">continue</span> }
+    <span class="k">if</span> n &gt; <span class="n">6</span> { <span class="k">break</span> }
+    push(evens, n)
+    total = total + n
 }
-print(<span class="s">"fib(30) ="</span>, fib(<span class="n">30</span>))</pre>
+print(<span class="s">"evens:"</span>, len(evens), evens[<span class="n">0</span>], evens[<span class="n">2</span>], <span class="s">"total:"</span>, total)
+
+<span class="c"># Strings: split and join.</span>
+<span class="k">let</span> words = split(<span class="s">"red green blue red green red"</span>, <span class="s">" "</span>)
+print(<span class="s">"words:"</span>, len(words), join([<span class="s">"a"</span>, <span class="s">"b"</span>, <span class="s">"c"</span>], <span class="s">"-"</span>))
+
+<span class="c"># Maps: count words, then read them back with keys and values.</span>
+<span class="k">let</span> counts: {<span class="k">str</span>: <span class="k">int</span>} = {}
+<span class="k">for</span> w <span class="k">in</span> words {
+    <span class="k">if</span> w <span class="k">in</span> counts {
+        counts[w] = counts[w] + <span class="n">1</span>
+    } <span class="k">else</span> {
+        counts[w] = <span class="n">1</span>
+    }
+}
+print(<span class="s">"counts:"</span>, len(counts), counts[<span class="s">"red"</span>], counts[<span class="s">"green"</span>], counts[<span class="s">"blue"</span>], <span class="s">"yellow"</span> <span class="k">in</span> counts)
+<span class="k">let</span> vsum = <span class="n">0</span>
+<span class="k">for</span> v <span class="k">in</span> values(counts) { vsum = vsum + v }
+print(<span class="s">"sum:"</span>, vsum, <span class="s">"keys:"</span>, len(keys(counts)))
+
+<span class="k">let</span> marks: {<span class="k">str</span>: <span class="k">float</span>} = {<span class="s">"half"</span>: <span class="n">0.5</span>}
+marks[<span class="s">"full"</span>] = <span class="n">1</span>
+marks[<span class="s">"full"</span>] = <span class="n">1.0</span>
+print(<span class="s">"marks:"</span>, marks[<span class="s">"half"</span>], marks[<span class="s">"full"</span>], len(marks))
+
+<span class="c"># Lists of lists: index assignment through a variable that points to a row.</span>
+<span class="k">let</span> grid = [[<span class="n">1</span>, <span class="n">2</span>], [<span class="n">3</span>, <span class="n">4</span>]]
+<span class="k">let</span> first = grid[<span class="n">0</span>]
+first[<span class="n">1</span>] = <span class="n">20</span>
+push(grid, [<span class="n">5</span>, <span class="n">6</span>])
+print(<span class="s">"grid:"</span>, grid[<span class="n">0</span>][<span class="n">1</span>], grid[<span class="n">2</span>][<span class="n">0</span>], len(grid))
+
+<span class="c"># break and continue in a while loop.</span>
+<span class="k">let</span> i = <span class="n">0</span>
+<span class="k">let</span> hits = <span class="s">""</span>
+<span class="k">while</span> i &lt; <span class="n">10</span> {
+    i = i + <span class="n">1</span>
+    <span class="k">if</span> i % <span class="n">3</span> != <span class="n">0</span> { <span class="k">continue</span> }
+    <span class="k">if</span> i &gt; <span class="n">6</span> { <span class="k">break</span> }
+    hits = hits + i + <span class="s">" "</span>
+}
+print(<span class="s">"hits:"</span>, hits)</pre>
       <div>
         <div class="term">
-          <p><span class="g">$</span> <span class="w">mach run fib.mach</span></p>
-          <p>0 0</p>
-          <p>1 1</p>
-          <p>2 1</p>
-          <p class="mute">...</p>
-          <p>fib(30) = 832040</p>
-          <p><span class="g">$</span> <span class="w">mach build fib.mach</span></p>
-          <p class="mute">wrote ./fib</p>
+          <p><span class="g">$</span> <span class="w">mach run examples/tour.mach</span></p>
+          <p>evens: 3 4 6 total: 12</p>
+          <p>words: 6 a-b-c</p>
+          <p>counts: 3 3 2 1 false</p>
+          <p>sum: 6 keys: 3</p>
+          <p>marks: 0.5 1 2</p>
+          <p>grid: 20 5 3</p>
+          <p>hits: 3 6</p>
+          <p style="margin-top:12px"><span class="g">$</span> <span class="w">mach build examples/hello.mach</span></p>
+          <p class="mute">wrote ./hello · 16,048 bytes</p>
+          <p style="margin-top:12px"><span class="g">$</span> <span class="w">mach run examples/agent_run.mach examples/data/job.json</span></p>
+          <p>job build-report attempt 1 status ok exit 0 output lines 1</p>
+          <p>output: build ok</p>
+        </div>
+        <p class="note">Both programs are in the repo under <code>examples/</code>. <code>agent_run.mach</code> reads the JSON job file with <code>json_parse(read_file(path))</code>, runs its command with <code>run_cmd</code>, updates four fields and writes the JSON back with <code>write_file</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cache">
+    <div class="label">The mach run cache</div>
+    <div class="two">
+      <div class="panel">
+        <h3>Run the same file again. Skip the C compiler.</h3>
+        <p>Calling the C compiler on every run makes an agent's quick <code>mach run script.mach</code> slower than <code>python3 script.py</code>. So <code>mach run</code> keeps the binary it builds.</p>
+        <p><b>Key.</b> A hash of the source text plus the Mach version, <code>CC</code>, <code>MACH_CFLAGS</code>, the OS and the CPU arch. Change the source (even one byte, or a comment), <code>CC</code> or <code>MACH_CFLAGS</code>, and the next run compiles again. Two files with the same text share one entry.</p>
+        <p><b>Where.</b> <code>mach-cache-&lt;user&gt;</code> in the system temp folder (<code>/tmp</code> on Linux), or the <code>MACH_CACHE_DIR</code> folder when set. On Unix the folder is created with permissions <code>0700</code>.</p>
+      </div>
+      <div class="panel">
+        <h3>Simple and safe</h3>
+        <ul>
+          <li><b>Hit:</b> <code>mach run</code> starts the cached binary directly with your arguments and returns its exit code.</li>
+          <li><b>Miss:</b> it compiles to a temp name in the cache folder, renames the binary to its hash name, then runs it. The rename is atomic on POSIX.</li>
+          <li><b>Fallback:</b> if the cache folder cannot be created or written, it compiles in a normal temp folder and deletes it, as v0.1 did. A bad cache never stops the program.</li>
+          <li><b>Cleanup:</b> none. Old entries stay until you delete the folder (<code>rm -rf /tmp/mach-cache-*</code>). <code>mach build</code> always compiles.</li>
+          <li><b>Limit:</b> the key records <code>CC</code>, not the auto-detected compiler or its version. If you change or upgrade your default compiler, delete the cache folder.</li>
+        </ul>
+        <p class="note">Tested: the second run of the same file prints the same output and does not rewrite the cached binary; editing the source makes the next run compile again; a broken cache folder still runs the program.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="source">
+    <div class="label">Get Mach</div>
+    <div class="two">
+      <div class="panel">
+        <h3>Source and download</h3>
+        <p>Mach v0.2 is on GitHub. The compiler is written in Rust, about 4,000 lines plus the C runtime, with no external crates. It emits C and calls <code>clang</code> (or <code>gcc</code>) with <code>-O3</code>.</p>
+        <div class="btnrow">
+          <a class="btn primary" href="https://github.com/Nom-nom-hub/mach">GitHub repo</a>
+          <a class="btn" href="https://github.com/Nom-nom-hub/mach/blob/main/README.md">README</a>
+          <a class="btn" href="https://github.com/Nom-nom-hub/mach/tree/main/examples">Examples</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Build it</h3>
+        <p>Needs Rust (stable) and a C compiler. No other dependencies.</p>
+        <div class="term" style="padding:14px 16px;font-size:12px;line-height:1.8">
+          <p><span class="g">$</span> <span class="w">git clone https://github.com/Nom-nom-hub/mach.git</span></p>
+          <p><span class="g">$</span> <span class="w">cd mach &amp;&amp; cargo build --release</span></p>
+          <p><span class="g">$</span> <span class="w">./target/release/mach run examples/tour.mach</span></p>
+          <p><span class="g">$</span> <span class="w">cargo test --release</span> <span class="mute"># 26 tests</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="label">What it is for</div>
-    <div class="rows">
-      <div class="card"><h4>chores</h4><p>clean a csv, count words in a log, turn a template into 50 files. 30 lines, one file.</p></div>
-      <div class="card"><h4>small tools</h4><p>a cli you use at work, like a log reader or a deduper. build once, share the binary.</p></div>
-      <div class="card"><h4>no setup</h4><p>no venv, no pip, no runtime. compile it and the binary runs on any machine.</p></div>
-    </div>
-  </section>
-
-  <div class="foot"><span>mach 0.1 · one file in, one binary out</span><span>benchmarks are reproducible, see repo</span></div>
+  <div class="foot"><span>mach 0.2 · one file in, one binary out · MIT</span><span><a href="https://github.com/Nom-nom-hub/mach">github.com/Nom-nom-hub/mach</a> · benchmarks reproducible: <a href="https://github.com/Nom-nom-hub/mach/tree/main/bench">bench/</a></span></div>
 </div>
 </body>
 </html>
